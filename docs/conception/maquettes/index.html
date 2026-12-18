@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D1020">
+
+    <title>Blog des Lauréats | Solicode</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0D1020] text-white antialiased">
+    <div x-data="{
+        mobileMenuOpen: false,
+        selectedCategory: 'Tous',
+        searchQuery: '',
+        categories: ['Tous', 'Développement Web', 'Conseils Carrière', 'Tutoriels Laravel', 'Insertion Professionnelle', 'Architecture & Bonnes Pratiques'],
+        articles: [
+            {
+                category: 'Développement Web',
+                title: 'Mon parcours chez Solicode',
+                readTime: '5 min de lecture',
+                date: '16 Déc 2025',
+                excerpt: 'Une expérience enrichissante dans le développement web et le monde du tech...',
+                image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                category: 'Tutoriels Laravel',
+                title: 'Laravel 13 : Les nouveautés clés',
+                readTime: '7 min de lecture',
+                date: '14 Déc 2025',
+                excerpt: 'Découvrez les principales nouveautés de Laravel 13 pour un développement encore plus efficace...',
+                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                category: 'Conseils Carrière',
+                title: 'Réussir votre insertion professionnelle',
+                readTime: '6 min de lecture',
+                date: '12 Déc 2025',
+                excerpt: 'Nos conseils pour bien préparer votre entrée dans le monde du travail...',
+                image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85'
+            }
+        ],
+        get filteredArticles() {
+            const query = this.searchQuery.trim().toLowerCase();
+            return this.articles.filter(article => {
+                const matchesCategory = this.selectedCategory === 'Tous' || article.category === this.selectedCategory;
+                const matchesSearch = !query || `${article.title} ${article.category} ${article.excerpt}`.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+        }
+    }">
+        <header class="sticky top-0 z-50 border-b border-[#252D48] bg-[#0D1020]/95 backdrop-blur-md">
+            <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+                <a href="#accueil" class="flex shrink-0 items-center gap-1.5" aria-label="Solicode, accueil">
+                    <svg class="h-7 w-7 text-[#FBD412]" viewBox="0 0 30 28" fill="currentColor" aria-hidden="true">
+                        <path d="M6 4h8v1H6zM6 5h7v7H6zM6 12h5v3H6zM6 15h6v1H6zM6 16h7v7H6zM6 23h8v1H6zM20 4h5v3h-5zM17 7h8v5h-8zM16 12h9v4h-9zM17 16h8v5h-8zM20 21h5v3h-5z" />
+                    </svg>
+                    <span class="text-xl font-medium tracking-tight">SOLI<span class="text-[#FBD412]">CODE</span></span>
+                </a>
+
+                <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+                    <a href="#accueil" class="rounded-full bg-[#354BCB] px-5 py-2 text-sm font-medium">Accueil</a>
+                    <a href="#articles" class="rounded-full px-5 py-2 text-sm text-slate-300 transition hover:text-white">Articles</a>
+                    <a href="#apropos" class="rounded-full px-5 py-2 text-sm text-slate-300 transition hover:text-white">À propos</a>
+                    <a href="#contact" class="rounded-full px-5 py-2 text-sm text-slate-300 transition hover:text-white">Contact</a>
+                </nav>
+
+                <div class="hidden items-center gap-5 md:flex">
+                    <label class="flex w-56 items-center gap-2.5 rounded-full border border-[#202944] bg-[#151B31] px-3.5 py-2 text-slate-400 focus-within:border-[#566BF2]">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                        <input x-model="searchQuery" type="search" placeholder="Rechercher un article..." aria-label="Rechercher un article" class="w-full bg-transparent text-xs text-white outline-none placeholder:text-slate-500">
+                    </label>
+                    <a href="#espace-laureat" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FBD412] px-4 py-2.5 text-xs font-bold text-[#171829] transition hover:bg-yellow-300">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M5 21a7 7 0 0 1 14 0"></path>
+                        </svg>
+                        Espace Lauréat
+                    </a>
+                </div>
+
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="rounded-lg border border-[#2B3452] p-2 lg:hidden" :aria-expanded="mobileMenuOpen.toString()" aria-label="Ouvrir le menu">
+                    <svg x-show="!mobileMenuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg x-show="mobileMenuOpen" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div x-show="mobileMenuOpen" x-cloak x-transition class="border-t border-[#252D48] bg-[#0D1020] px-5 py-4 md:hidden">
+                <label class="mb-4 flex items-center gap-2 rounded-lg border border-[#252D48] bg-[#151B31] px-3 py-2.5 text-slate-400">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+                    <input x-model="searchQuery" type="search" placeholder="Rechercher un article..." aria-label="Rechercher un article" class="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500">
+                </label>
+                <nav class="flex flex-col gap-1" aria-label="Navigation mobile">
+                    <a @click="mobileMenuOpen = false" href="#accueil" class="rounded-lg px-3 py-2.5 text-sm">Accueil</a>
+                    <a @click="mobileMenuOpen = false" href="#articles" class="rounded-lg px-3 py-2.5 text-sm text-slate-300">Articles</a>
+                    <a @click="mobileMenuOpen = false" href="#apropos" class="rounded-lg px-3 py-2.5 text-sm text-slate-300">À propos</a>
+                    <a @click="mobileMenuOpen = false" href="#contact" class="rounded-lg px-3 py-2.5 text-sm text-slate-300">Contact</a>
+                    <a @click="mobileMenuOpen = false" href="#espace-laureat" class="mt-2 inline-flex w-fit items-center rounded-full bg-[#FBD412] px-4 py-2.5 text-sm font-semibold text-[#171829]">Espace Lauréat</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="accueil">
+            <section class="relative isolate overflow-hidden border-b border-[#252D48]">
+                <div class="absolute inset-0 -z-20 bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+                <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#0D1020] via-[#0D1020]/80 to-[#0D1020]/5"></div>
+                <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0D1020]/45 via-transparent to-[#0D1020]/15"></div>
+                <div class="absolute -right-20 top-0 -z-10 h-full w-1/2 -skew-x-[28deg] border-x-[26px] border-[#344BCB]/20"></div>
+
+                <div class="mx-auto grid min-h-[440px] max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 md:min-h-[470px] md:grid-cols-[1.05fr_.95fr] md:py-14">
+                    <div class="relative z-10 max-w-2xl">
+                        <p class="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-wide text-[#FBD412] sm:text-sm">
+                            Découvrez nos lauréats
+                            <span class="h-px w-9 bg-[#FBD412]"></span>
+                        </p>
+                        <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+                            Des parcours inspirants.<br>
+                            Des <span class="text-[#FBD412]">expériences</span> réelles.
+                        </h1>
+                        <p class="mt-3 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+                            Découvrez les histoires, les conseils et les réussites de nos anciens lauréats.
+                        </p>
+
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <a href="#articles" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3458D8] to-[#4268F3] px-5 py-2.5 text-xs font-semibold shadow-lg shadow-blue-950/30 transition hover:brightness-110 sm:text-sm">
+                                <span aria-hidden="true">→</span>
+                                Explorer les articles
+                            </a>
+                            <a href="#apropos" class="inline-flex items-center rounded-full border border-white/70 px-5 py-2.5 text-xs font-semibold transition hover:bg-white/10 sm:text-sm">
+                                En savoir plus
+                            </a>
+                        </div>
+
+                        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                            <div class="flex items-center gap-3">
+                                <svg class="h-6 w-6 text-[#FBD412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M2 9 12 4l10 5-10 5L2 9Z"></path>
+                                    <path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"></path>
+                                </svg>
+                                <div><p class="text-sm font-bold">+500</p><p class="text-[10px] text-slate-400">Lauréats</p></div>
+                            </div>
+                            <span class="hidden h-8 w-px bg-[#46506D] sm:block"></span>
+                            <div class="flex items-center gap-3">
+                                <svg class="h-6 w-6 text-[#FBD412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22V5.5Z"></path>
+                                    <path d="M4 18.5A3.5 3.5 0 0 1 7.5 15H20M8 6h8M8 10h8"></path>
+                                </svg>
+                                <div><p class="text-sm font-bold">+150</p><p class="text-[10px] text-slate-400">Articles</p></div>
+                            </div>
+                            <span class="hidden h-8 w-px bg-[#46506D] sm:block"></span>
+                            <div class="flex items-center gap-3">
+                                <svg class="h-6 w-6 text-[#FBD412]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
+                                </svg>
+                                <div><p class="text-sm font-bold">98%</p><p class="text-[10px] text-slate-400">Satisfaction</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block"></div>
+                </div>
+            </section>
+
+            <section id="articles" class="mx-auto max-w-7xl px-5 pb-8 pt-5 sm:px-8">
+                <div class="mb-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filtrer les articles">
+                    <template x-for="category in categories" :key="category">
+                        <button @click="selectedCategory = category" x-text="category"
+                            :class="selectedCategory === category ? 'bg-[#3B5AE0] text-white' : 'bg-[#151B31] text-slate-300 hover:bg-[#202944]'"
+                            class="shrink-0 rounded-full px-4 py-2 text-[11px] font-medium transition sm:text-xs">
+                        </button>
+                    </template>
+                </div>
+
+                <div class="mb-3 flex items-center justify-between gap-4">
+                    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Nos derniers articles</h2>
+                    <a href="#articles" class="shrink-0 text-xs font-medium text-[#4D79FF] transition hover:text-blue-300 sm:text-sm">Voir tous les articles <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <template x-for="article in filteredArticles" :key="article.title">
+                        <article class="overflow-hidden rounded-lg border border-[#222C49] bg-[#151B31] transition hover:-translate-y-1 hover:border-[#3B5AE0]/70 hover:shadow-xl hover:shadow-black/20">
+                            <a href="#articles" class="group block" :aria-label="`Lire l’article : ${article.title}`">
+                                <div class="relative h-36 overflow-hidden sm:h-40">
+                                    <img :src="article.image" :alt="article.title" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D1020]/45 to-transparent"></div>
+                                    <span class="absolute left-3 top-3 rounded-full px-3 py-1 text-[10px] font-semibold"
+                                        :class="article.category === 'Tutoriels Laravel' ? 'bg-[#FBD412] text-[#171829]' : 'bg-[#365CE7] text-white'"
+                                        x-text="article.category"></span>
+                                </div>
+                                <div class="p-3.5">
+                                    <div class="mb-2 flex items-center gap-4 text-[10px] text-slate-400">
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                                            <span x-text="article.readTime"></span>
+                                        </span>
+                                        <span class="inline-flex items-center gap-1.5">
+                                            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
+                                            <span x-text="article.date"></span>
+                                        </span>
+                                    </div>
+                                    <h3 class="text-sm font-bold leading-snug text-white" x-text="article.title"></h3>
+                                    <p class="mt-1 text-xs leading-relaxed text-slate-300" x-text="article.excerpt"></p>
+                                    <span class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#4D79FF]">Lire l'article <span aria-hidden="true">→</span></span>
+                                </div>
+                            </a>
+                        </article>
+                    </template>
+                </div>
+                <p x-show="filteredArticles.length === 0" x-cloak class="rounded-lg border border-[#252D48] bg-[#151B31] px-5 py-8 text-center text-sm text-slate-300">
+                    Aucun article ne correspond à votre recherche.
+                </p>
+            </section>
+        </main>
+
+        <footer id="apropos" class="border-t border-[#252D48] bg-[#0A0D19]">
+            <div class="relative mx-auto grid max-w-7xl gap-8 overflow-hidden px-5 py-6 sm:px-8 md:grid-cols-[2fr_1fr_1.3fr_1.5fr]">
+                <div class="relative z-10">
+                    <a href="#accueil" class="inline-flex items-center gap-1.5" aria-label="Solicode, retour à l'accueil">
+                        <svg class="h-7 w-7 text-[#FBD412]" viewBox="0 0 30 28" fill="currentColor" aria-hidden="true">
+                            <path d="M6 4h8v1H6zM6 5h7v7H6zM6 12h5v3H6zM6 15h6v1H6zM6 16h7v7H6zM6 23h8v1H6zM20 4h5v3h-5zM17 7h8v5h-8zM16 12h9v4h-9zM17 16h8v5h-8zM20 21h5v3h-5z" />
+                        </svg>
+                        <span class="text-xl font-medium tracking-tight">SOLI<span class="text-[#FBD412]">CODE</span></span>
+                    </a>
+                    <p class="mt-2 text-xs text-slate-400">Former aujourd'hui, réussir demain.</p>
+                </div>
+                <div>
+                    <h2 class="mb-2 text-xs font-semibold">Liens utiles</h2>
+                    <ul class="space-y-1 text-[10px] text-slate-400">
+                        <li><a href="#accueil" class="hover:text-white">Accueil</a></li>
+                        <li><a href="#articles" class="hover:text-white">Articles</a></li>
+                        <li><a href="#apropos" class="hover:text-white">À propos</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="mb-2 text-xs font-semibold">Catégories</h2>
+                    <ul class="space-y-1 text-[10px] text-slate-400">
+                        <li>Développement Web</li>
+                        <li>Conseils Carrière</li>
+                        <li>Tutoriels Laravel</li>
+                        <li>Insertion Professionnelle</li>
+                    </ul>
+                </div>
+                <div id="contact">
+                    <h2 class="mb-2 text-xs font-semibold">Suivez-nous</h2>
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-sm font-bold hover:text-white">in</a>
+                        <a href="https://www.youtube.com/" aria-label="YouTube" class="hover:text-white">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7a3 3 0 0 0-2-2c-1.8-.5-9-.5-9-.5s-7.2 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 .5 12 31 31 0 0 0 1 17a3 3 0 0 0 2 2c1.8.5 9 .5 9 .5s7.2 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5ZM9.5 15.5v-7l6 3.5-6 3.5Z"></path></svg>
+                        </a>
+                        <a href="https://github.com/" aria-label="GitHub" class="hover:text-white">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.4-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.53.4.35.76 1.03.76 2.07v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"></path></svg>
+                        </a>
+                        <a href="https://x.com/" aria-label="X" class="text-sm hover:text-white">𝕏</a>
+                    </div>
+                </div>
+                <div class="pointer-events-none absolute -bottom-4 right-0 hidden h-24 w-1/3 opacity-20 md:block" aria-hidden="true">
+                    <svg class="h-full w-full text-[#3155D9]" viewBox="0 0 400 100" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M0 94h400M40 94V55h48v39M50 55V39l14-10 14 10v16M58 94V68h12v26M120 94V36h52v58M130 36V20h32v16M138 20V12h16v8M144 12V3h5v9M135 50h8v10h-8zm18 0h8v10h-8zM210 94V49h74v45M220 49V32h54v17M230 32V19h34v13M240 19V9h14v10M224 61h10v12h-10zm20 0h10v12h-10zm20 0h10v12h-10zM315 94V58h55v36M325 58V43h35v15M335 43V31h15v12M333 69h8v10h-8zm16 0h8v10h-8z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="border-t border-[#252D48]">
+                <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 text-[10px] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                    <p>© 2025 Blog des Lauréats - Solicode. Tous droits réservés.</p>
+                    <p>Propulsé par <span class="font-semibold text-[#FBD412]">Solicode</span></p>
+                </div>
+            </div>
+        </footer>
+        <div id="espace-laureat"></div>
+    </div>
+</body>
+
+</html>
