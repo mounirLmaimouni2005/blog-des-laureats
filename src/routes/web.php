@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HelloWorldController;
+use App\Http\Controllers\SommeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,4 +13,6 @@ Route::get('/', function () {
 Route::get('/hello', [HelloWorldController::class, 'index'])
     ->name('hello');
 
+
+    Route::get('/somme/{x}/{y}' , [SommeController::class , 'calcul']);
 
